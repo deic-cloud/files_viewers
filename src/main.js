@@ -9,6 +9,7 @@ import IpynbViewer from './views/IpynbViewer.vue'
 import EpubViewer from './views/EpubViewer.vue'
 import ComicViewer from './views/ComicViewer.vue'
 import MuseScoreViewer from './views/MuseScoreViewer.vue'
+import { installVersionDiff } from './version-diff.js'
 
 const handlers = [
 	{
@@ -55,3 +56,6 @@ handlers.forEach((handler) => {
 		window._oca_viewer_handlers.push(handler)
 	}
 })
+
+// Versions: "Compare to current version" for text files, as a diff.
+installVersionDiff()

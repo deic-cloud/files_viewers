@@ -1,0 +1,127 @@
+/* Versions → "Compare to current version" for text files (version-diff.js). */
+.fv-diff-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 10100;
+	background: rgba(0, 0, 0, 0.5);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.fv-diff-dialog {
+	background: var(--color-main-background);
+	color: var(--color-main-text);
+	border-radius: var(--border-radius-large, 12px);
+	box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+	width: min(1200px, 96vw);
+	height: 90vh;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+.fv-diff-head {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--color-border);
+}
+.fv-diff-title {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+.fv-diff-title strong {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.fv-diff-sub {
+	color: var(--color-text-maxcontrast);
+	font-size: 0.9em;
+}
+/* Two classes: a bare button gets NC34 core's styling otherwise. */
+.fv-diff-head .fv-diff-close {
+	width: 34px;
+	min-width: 34px;
+	height: 34px;
+	padding: 0;
+	margin: 0;
+	border: none;
+	background: transparent;
+	color: var(--color-main-text);
+	font-size: 24px;
+	line-height: 1;
+	cursor: pointer;
+	border-radius: 50%;
+}
+.fv-diff-head .fv-diff-close:hover,
+.fv-diff-head .fv-diff-close:focus-visible {
+	background: var(--color-background-hover);
+}
+.fv-diff-body {
+	flex: 1;
+	overflow: auto;
+	padding: 8px 16px 16px;
+}
+.fv-diff-stats,
+.fv-diff-same {
+	color: var(--color-text-maxcontrast);
+	margin: 4px 0 8px;
+}
+.fv-diff-error {
+	color: var(--color-error-text, #8a0000);
+}
+.fv-diff-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-family: var(--font-face-monospace, monospace);
+	font-size: 0.9em;
+	line-height: 1.45;
+}
+.fv-diff-table td {
+	padding: 0 6px;
+	vertical-align: top;
+}
+.fv-diff-no {
+	width: 1%;
+	text-align: right;
+	color: var(--color-text-maxcontrast);
+	user-select: none;
+	white-space: nowrap;
+}
+.fv-diff-sign {
+	width: 1%;
+	user-select: none;
+	color: var(--color-text-maxcontrast);
+}
+.fv-diff-code {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+.fv-diff-del {
+	background: rgba(201, 48, 44, 0.12);
+}
+.fv-diff-ins {
+	background: rgba(45, 125, 70, 0.14);
+}
+.fv-diff-del .fv-diff-word {
+	background: rgba(201, 48, 44, 0.35);
+	border-radius: 2px;
+}
+.fv-diff-ins .fv-diff-word {
+	background: rgba(45, 125, 70, 0.4);
+	border-radius: 2px;
+}
+.fv-diff-fold td {
+	text-align: center;
+	color: var(--color-text-maxcontrast);
+	background: var(--color-background-dark);
+	cursor: pointer;
+	padding: 2px 6px;
+}
+.fv-diff-fold:hover td {
+	color: var(--color-main-text);
+}
